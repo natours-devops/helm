@@ -12,8 +12,10 @@ service:
   port: 3000
   
 config:
-  NODE_ENV: development
+  NODE_ENV: production
   PORT: 3000
+  AWS_SECRET_ID: natours-prod
+  AWS_REGION: us-east-1
   AUTH_SERVICE_URL: http://auth-service:3001
   TOUR_SERVICE_URL: http://tour-service:3002
   REVIEW_SERVICE_URL: http://review-service:3003
@@ -22,7 +24,7 @@ config:
 
 serviceAccount:
   name: natours-backend-sa
-  create: true
+  create: false
   
 resources:
   requests:

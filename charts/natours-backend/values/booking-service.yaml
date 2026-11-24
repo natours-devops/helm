@@ -12,8 +12,9 @@ service:
   port: 3004
   
 config: 
-  NODE_ENV: development
+  NODE_ENV: production
   PORT: 3004
+  AWS_SECRET_ID: natours-prod
   TOUR_SERVICE_URL: http://tour-service:3002
   FRONTEND_URL: http://frontend-service:80
   AWS_REGION: us-east-1

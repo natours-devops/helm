@@ -10,20 +10,20 @@ port: 3002
 
 service:
   port: 3002
-  
-config: 
-  NODE_ENV: development
+
+config:
+  NODE_ENV: production
   PORT: 3002
-  
+  AWS_SECRET_ID: natours-prod
+  AWS_REGION: us-east-1
   AUTH_SERVICE_URL: http://auth-service:3001
   REVIEW_SERVICE_URL: http://review-service:3003
   FRONTEND_URL: http://frontend-service:80 #change this later
 
 serviceAccount:
   name: natours-backend-sa
-  create: true
-  
-  
+  create: false
+
 resources:
   requests:
     cpu: 100m
@@ -31,14 +31,14 @@ resources:
   limits:
     cpu: 500m
     memory: 512Mi
-    
+
 probes:
   startup:
     create: true
     path: /health
     initialDelaySeconds: 10
     periodSeconds: 5
-    failureThreshold: 12    # 12 × 5s = 60s max startup time
+    failureThreshold: 12 # 12 × 5s = 60s max startup time
     successThreshold: 1
 
   liveness:
@@ -58,7 +58,7 @@ probes:
     failureThreshold: 3
     successThreshold: 1
     timeoutSeconds: 3
-    
+
 autoscaling:
   create: true
   minReplicas: 1
