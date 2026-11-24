@@ -1,2 +1,3 @@
 secrets
 secret.yaml
+charts/natours-backend/templates/secret.yaml

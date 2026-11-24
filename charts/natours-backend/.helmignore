@@ -22,5 +22,4 @@
 *.tmproj
 .vscode/
 
-secret.yaml
 ingress.yaml

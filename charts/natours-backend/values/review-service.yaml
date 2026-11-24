@@ -13,6 +13,7 @@ service:
 
 config:
   NODE_ENV: production
+  DATABASE: "mongodb+srv://thanuja_kularathna:<PASSWORD>@cluster-t.fcuq4.mongodb.net/natours-review-db?retryWrites=true&w=majority&appName=Cluster-T"
   PORT: 3003
   AWS_SECRET_ID: natours-prod
   AWS_REGION: us-east-1

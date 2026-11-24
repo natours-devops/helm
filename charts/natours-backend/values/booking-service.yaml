@@ -13,6 +13,7 @@ service:
   
 config: 
   NODE_ENV: production
+  DATABASE: "mongodb+srv://thanuja_kularathna:<PASSWORD>@cluster-t.fcuq4.mongodb.net/natours-booking-db?retryWrites=true&w=majority&appName=Cluster-T"
   PORT: 3004
   AWS_SECRET_ID: natours-prod
   TOUR_SERVICE_URL: http://tour-service:3002

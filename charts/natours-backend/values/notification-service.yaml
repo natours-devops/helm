@@ -19,6 +19,8 @@ config:
   EMAIL_FROM: "thanujakularathna119@gmail.com"
   EMAIL_HOST: "sandbox.smtp.mailtrap.io"
   EMAIL_PORT: "2525"
+  EMAIL_USERNAME: aebeb09fa83211
+  EMAIL_PASSWORD: eddd2593ad964c
   
   AWS_REGION: us-east-1
   AWS_SECRET_ID: natours-prod
