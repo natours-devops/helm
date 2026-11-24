@@ -18,7 +18,9 @@ config:
   AUTH_SERVICE_URL: http://auth-service:3001
 
 serviceAccount:
-  create: false
+  name: natours-backend-sa
+  create: true
+  
   
 resources:
   requests:

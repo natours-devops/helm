@@ -20,7 +20,9 @@ config:
   NOTIFICATION_SERVICE_URL: "http://notification-service:3005"
 
 serviceAccount:
-  create: false
+  name: natours-backend-sa
+  create: true
+  
   
 resources:
   requests:

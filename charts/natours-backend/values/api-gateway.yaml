@@ -21,7 +21,8 @@ config:
   FRONTEND_URL: http://frontend-service:80
 
 serviceAccount:
-  create: false
+  name: natours-backend-sa
+  create: true
   
 resources:
   requests:
