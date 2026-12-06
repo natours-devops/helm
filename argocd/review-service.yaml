@@ -1,0 +1,30 @@
+
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: natours-review
+  namespace: argocd
+
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/natours-devops/helm.git
+    targetRevision: main
+    path: charts/natours-backend
+
+    helm:
+      releaseName: natours-review
+      valueFiles:
+        - values/review-service.yaml
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+
+  syncPolicy:
+    automated:
+      enabled: false
+      prune: false
+      selfHeal: false
