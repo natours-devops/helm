@@ -10,7 +10,7 @@ spec:
   project: default
 
   source:
-    repoURL: https://github.com/natours-devops/natours-k8s-manifests.git
+    repoURL: https://github.com/natours-devops/helm.git
     targetRevision: main
     path: charts/natours-backend
 
