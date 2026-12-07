@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: natours-ingress
+  namespace: argocd
+
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/natours-devops/helm.git
+    targetRevision: main
+    path: charts/natours-ingress
+
+    helm:
+      releaseName: natours-ingress
+      valueFiles:
+        - values.yaml
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+
+  syncPolicy:
+    automated:
+      enabled: false
+      prune: false
+      selfHeal: false
