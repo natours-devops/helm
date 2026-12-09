@@ -1,16 +1,11 @@
 name: review-service
-
 replicaCount: 1
-
 image:
   repository: 772097700150.dkr.ecr.us-east-1.amazonaws.com/natours-review-service
-  tag: latest-2
-
+  tag: 2a81405739a0-1
 port: 3003
-
 service:
   port: 3003
-
 config:
   NODE_ENV: production
   DATABASE: "mongodb+srv://thanuja_kularathna:<PASSWORD>@cluster-t.fcuq4.mongodb.net/natours-review-db?retryWrites=true&w=majority&appName=Cluster-T"
@@ -19,12 +14,9 @@ config:
   AWS_REGION: us-east-1
   TOUR_SERVICE_URL: http://tour-service:3002
   AUTH_SERVICE_URL: http://auth-service:3001
-
 serviceAccount:
   name: natours-backend-sa
   create: false
-  
-  
 resources:
   requests:
     cpu: 100m
@@ -32,16 +24,14 @@ resources:
   limits:
     cpu: 500m
     memory: 512Mi
-    
 probes:
   startup:
     create: true
     path: /health
     initialDelaySeconds: 10
     periodSeconds: 5
-    failureThreshold: 12    # 12 × 5s = 60s max startup time
+    failureThreshold: 12 # 12 × 5s = 60s max startup time
     successThreshold: 1
-
   liveness:
     create: true
     path: /health
@@ -50,7 +40,6 @@ probes:
     failureThreshold: 3
     successThreshold: 1
     timeoutSeconds: 5
-
   readiness:
     create: true
     path: /health
@@ -59,7 +48,6 @@ probes:
     failureThreshold: 3
     successThreshold: 1
     timeoutSeconds: 3
-    
 autoscaling:
   create: true
   minReplicas: 1
