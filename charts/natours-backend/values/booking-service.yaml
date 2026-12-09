@@ -17,7 +17,7 @@ config:
   PORT: 3004
   AWS_SECRET_ID: natours-prod
   TOUR_SERVICE_URL: http://tour-service:3002
-  FRONTEND_URL: http://frontend-service:80
+  FRONTEND_URL: https://natours.app
   AWS_REGION: us-east-1
   SQS_BOOKING_QUEUE_URL: https://sqs.us-east-1.amazonaws.com/772097700150/natours-booking-confirmed
 

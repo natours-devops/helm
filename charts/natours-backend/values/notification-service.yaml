@@ -14,7 +14,7 @@ service:
 config: 
   NODE_ENV: production
   PORT: 3005
-  FRONTEND_URL: http://frontend-service:80
+  FRONTEND_URL: https://natours.app
   
   EMAIL_FROM: "thanujakularathna119@gmail.com"
   EMAIL_HOST: "sandbox.smtp.mailtrap.io"
