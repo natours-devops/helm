@@ -1,16 +1,11 @@
 name: auth-service
-
 replicaCount: 1
-
 image:
   repository: 772097700150.dkr.ecr.us-east-1.amazonaws.com/natours-auth-service
-  tag: latest-2
-
+  tag: bb887bd0430a-3
 port: 3001
-
 service:
   port: 3001
-
 config:
   NODE_ENV: production
   DATABASE: "mongodb+srv://thanuja_kularathna:<PASSWORD>@cluster-t.fcuq4.mongodb.net/natours-auth-db?retryWrites=true&w=majority&appName=Cluster-T"
@@ -21,12 +16,9 @@ config:
   JWT_COOKIE_EXPIRES_IN: "90"
   FRONTEND_URL: https://natours.app #change this later
   NOTIFICATION_SERVICE_URL: "http://notification-service:3005"
-
 serviceAccount:
   name: natours-backend-sa
   create: true
-  
-  
 resources:
   requests:
     cpu: 100m
@@ -34,16 +26,14 @@ resources:
   limits:
     cpu: 500m
     memory: 512Mi
-
 probes:
   startup:
     create: true
     path: /health
     initialDelaySeconds: 10
     periodSeconds: 5
-    failureThreshold: 12    # 12 × 5s = 60s max startup time
+    failureThreshold: 12 # 12 × 5s = 60s max startup time
     successThreshold: 1
-
   liveness:
     create: true
     path: /health
@@ -52,7 +42,6 @@ probes:
     failureThreshold: 3
     successThreshold: 1
     timeoutSeconds: 5
-
   readiness:
     create: true
     path: /health
@@ -61,7 +50,6 @@ probes:
     failureThreshold: 3
     successThreshold: 1
     timeoutSeconds: 3
-    
 autoscaling:
   create: true
   minReplicas: 1
