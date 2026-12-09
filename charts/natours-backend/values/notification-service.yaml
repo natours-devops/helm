@@ -1,36 +1,26 @@
 name: notification-service
-
 replicaCount: 1
-
 image:
   repository: 772097700150.dkr.ecr.us-east-1.amazonaws.com/natours-notification-service
-  tag: latest-2
-
+  tag: c6c33b970e06-1
 port: 3005
-
 service:
   port: 3005
-  
-config: 
+config:
   NODE_ENV: production
   PORT: 3005
   FRONTEND_URL: https://natours.app
-  
   EMAIL_FROM: "thanujakularathna119@gmail.com"
   EMAIL_HOST: "sandbox.smtp.mailtrap.io"
   EMAIL_PORT: "2525"
   EMAIL_USERNAME: aebeb09fa83211
   EMAIL_PASSWORD: eddd2593ad964c
-  
   AWS_REGION: us-east-1
   AWS_SECRET_ID: natours-prod
   SQS_BOOKING_QUEUE_URL: https://sqs.us-east-1.amazonaws.com/772097700150/natours-booking-confirmed
-
-
 serviceAccount:
   name: notification-service-sa
   create: true
-  
 resources:
   requests:
     cpu: 100m
@@ -38,16 +28,14 @@ resources:
   limits:
     cpu: 500m
     memory: 512Mi
-    
 probes:
   startup:
     create: true
     path: /health
     initialDelaySeconds: 10
     periodSeconds: 5
-    failureThreshold: 12    # 12 × 5s = 60s max startup time
+    failureThreshold: 12 # 12 × 5s = 60s max startup time
     successThreshold: 1
-
   liveness:
     create: true
     path: /health
@@ -56,7 +44,6 @@ probes:
     failureThreshold: 3
     successThreshold: 1
     timeoutSeconds: 5
-
   readiness:
     create: true
     path: /health
@@ -65,7 +52,6 @@ probes:
     failureThreshold: 3
     successThreshold: 1
     timeoutSeconds: 3
-    
 autoscaling:
   create: false
   minReplicas: 1
