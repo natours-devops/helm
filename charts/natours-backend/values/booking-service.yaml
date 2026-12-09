@@ -1,17 +1,12 @@
 name: booking-service
-
 replicaCount: 1
-
 image:
   repository: 772097700150.dkr.ecr.us-east-1.amazonaws.com/natours-booking-service
-  tag: latest-2
-
+  tag: 7a9b643c50e1-1
 port: 3004
-
 service:
   port: 3004
-  
-config: 
+config:
   NODE_ENV: production
   DATABASE: "mongodb+srv://thanuja_kularathna:<PASSWORD>@cluster-t.fcuq4.mongodb.net/natours-booking-db?retryWrites=true&w=majority&appName=Cluster-T"
   PORT: 3004
@@ -20,11 +15,9 @@ config:
   FRONTEND_URL: https://natours.app
   AWS_REGION: us-east-1
   SQS_BOOKING_QUEUE_URL: https://sqs.us-east-1.amazonaws.com/772097700150/natours-booking-confirmed
-
 serviceAccount:
   name: booking-service-sa
   create: true
-  
 resources:
   requests:
     cpu: 100m
@@ -32,16 +25,14 @@ resources:
   limits:
     cpu: 500m
     memory: 512Mi
-
 probes:
   startup:
     create: true
     path: /health
     initialDelaySeconds: 10
     periodSeconds: 5
-    failureThreshold: 12    # 12 × 5s = 60s max startup time
+    failureThreshold: 12 # 12 × 5s = 60s max startup time
     successThreshold: 1
-
   liveness:
     create: true
     path: /health
@@ -50,7 +41,6 @@ probes:
     failureThreshold: 3
     successThreshold: 1
     timeoutSeconds: 5
-
   readiness:
     create: true
     path: /health
@@ -59,7 +49,6 @@ probes:
     failureThreshold: 3
     successThreshold: 1
     timeoutSeconds: 3
-    
 autoscaling:
   create: true
   minReplicas: 1
