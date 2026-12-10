@@ -5,6 +5,8 @@ ingress:
 
   annotations:
     alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/security-groups: natours-alb-sg
+    alb.ingress.kubernetes.io/manage-backend-security-group-rules: "true"
     alb.ingress.kubernetes.io/target-type: ip
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80},{"HTTPS":443}]'
     alb.ingress.kubernetes.io/ssl-redirect: "443"
@@ -16,6 +18,8 @@ ingress:
     alb.ingress.kubernetes.io/tags: Project=natours,Environment=production
     alb.ingress.kubernetes.io/actions.redirect-to-apex: >-
       {"type":"redirect","redirectConfig":{"protocol":"HTTPS","port":"443","host":"natours.app","path":"/#{path}","query":"#{query}","statusCode":"HTTP_301"}}
+    alb.ingress.kubernetes.io/actions.jenkins-forward: >-
+      {"type":"forward","forwardConfig":{"targetGroups":[{"targetGroupName":"natours-jenkins-tg"}]}}
 
   hosts:
     - host: natours.app
@@ -44,3 +48,10 @@ ingress:
           service:
             name: api-gateway
             port: 3000
+    - host: jenkins.natours.app
+      paths:
+        - path: /
+          pathType: Prefix
+          service:
+            name: jenkins-forward
+            portName: use-annotation
