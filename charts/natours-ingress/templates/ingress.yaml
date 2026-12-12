@@ -5,6 +5,9 @@ metadata:
   name: {{ .Values.ingress.name }}
   namespace: {{ .Release.Namespace | quote }}
   annotations:
+    {{- if .Values.argocdIngress.enabled }}
+    alb.ingress.kubernetes.io/group.name: {{ required "albGroupName is required when argocdIngress is enabled" .Values.albGroupName | quote }}
+    {{- end }}
     {{- range $key, $value := .Values.ingress.annotations }}
     {{ $key }}: {{ $value | quote }}
     {{- end }}

@@ -1,0 +1,35 @@
+{{- $argocd := .Values.argocdIngress -}}
+{{- if $argocd.enabled }}
+{{- if not .Values.ingress.create }}
+{{- fail "argocdIngress requires ingress.create so it can share the Natours ALB" }}
+{{- end }}
+{{- $shared := pick .Values.ingress.annotations
+  "alb.ingress.kubernetes.io/scheme"
+  "alb.ingress.kubernetes.io/target-type"
+  "alb.ingress.kubernetes.io/listen-ports"
+  "alb.ingress.kubernetes.io/ssl-redirect"
+  "alb.ingress.kubernetes.io/certificate-arn" }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ $argocd.name | quote }}
+  namespace: {{ $argocd.namespace | quote }}
+  annotations:
+    alb.ingress.kubernetes.io/group.name: {{ required "albGroupName is required when argocdIngress is enabled" .Values.albGroupName | quote }}
+    {{- range $key, $value := merge $shared $argocd.annotations }}
+    {{ $key }}: {{ $value | quote }}
+    {{- end }}
+spec:
+  ingressClassName: {{ .Values.ingress.className }}
+  rules:
+    - host: {{ $argocd.host | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $argocd.service.name | quote }}
+                port:
+                  number: {{ $argocd.service.port }}
+{{- end }}

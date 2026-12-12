@@ -1,3 +1,5 @@
+albGroupName: natours
+
 ingress:
   name: natours-ingress
   create: true
@@ -55,3 +57,16 @@ ingress:
           service:
             name: jenkins-forward
             portName: use-annotation
+
+argocdIngress:
+  enabled: true
+  name: argocd-server
+  namespace: argocd
+  host: argocd.natours.app
+  service:
+    name: argocd-server
+    port: 80
+  annotations:
+    alb.ingress.kubernetes.io/backend-protocol: HTTP
+    alb.ingress.kubernetes.io/healthcheck-path: /healthz
+    alb.ingress.kubernetes.io/success-codes: "200"
