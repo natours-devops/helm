@@ -6,6 +6,7 @@ ingress:
   className: alb
 
   annotations:
+    external-dns.kubernetes.io/alias: "A"
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/security-groups: natours-alb-sg
     alb.ingress.kubernetes.io/manage-backend-security-group-rules: "true"
@@ -67,6 +68,7 @@ argocdIngress:
     name: argocd-server
     port: 80
   annotations:
+    external-dns.kubernetes.io/alias: "A"
     alb.ingress.kubernetes.io/backend-protocol: HTTP
     alb.ingress.kubernetes.io/healthcheck-path: /healthz
     alb.ingress.kubernetes.io/success-codes: "200"
