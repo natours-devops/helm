@@ -14,7 +14,7 @@ config:
   EMAIL_HOST: "sandbox.smtp.mailtrap.io"
   EMAIL_PORT: "2525"
   EMAIL_USERNAME: aebeb09fa83211
-  EMAIL_PASSWORD: eddd2593ad964c
+  EMAIL_PASSWORD: eddd2593ad964c         #these email host's details were used in the development stage. not used in the production
   AWS_REGION: us-east-1
   AWS_SECRET_ID: natours-prod
   SQS_BOOKING_QUEUE_URL: https://sqs.us-east-1.amazonaws.com/772097700150/natours-booking-confirmed
