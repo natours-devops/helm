@@ -2,7 +2,7 @@ name: review-service
 replicaCount: 1
 image:
   repository: 772097700150.dkr.ecr.us-east-1.amazonaws.com/natours-review-service
-  tag: 2a81405739a0-1
+  tag: 2a81405739a0-2
 port: 3003
 service:
   port: 3003
