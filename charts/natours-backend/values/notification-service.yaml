@@ -2,7 +2,7 @@ name: notification-service
 replicaCount: 1
 image:
   repository: 772097700150.dkr.ecr.us-east-1.amazonaws.com/natours-notification-service
-  tag: c6c33b970e06-1
+  tag: e14d07ca91de-2
 port: 3005
 service:
   port: 3005
