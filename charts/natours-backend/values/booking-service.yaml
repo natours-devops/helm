@@ -2,7 +2,7 @@ name: booking-service
 replicaCount: 1
 image:
   repository: 772097700150.dkr.ecr.us-east-1.amazonaws.com/natours-booking-service
-  tag: 7a9b643c50e1-1
+  tag: 7a9b643c50e1-2
 port: 3004
 service:
   port: 3004
