@@ -2,7 +2,7 @@ name: tour-service
 replicaCount: 1
 image:
   repository: 772097700150.dkr.ecr.us-east-1.amazonaws.com/natours-tour-service
-  tag: 3aad2203cc21-1
+  tag: 3aad2203cc21-2
 port: 3002
 service:
   port: 3002
