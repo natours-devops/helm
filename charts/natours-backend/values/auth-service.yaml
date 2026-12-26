@@ -2,7 +2,7 @@ name: auth-service
 replicaCount: 1
 image:
   repository: 772097700150.dkr.ecr.us-east-1.amazonaws.com/natours-auth-service
-  tag: bb887bd0430a-2
+  tag: bb887bd0430a-1
 port: 3001
 service:
   port: 3001
