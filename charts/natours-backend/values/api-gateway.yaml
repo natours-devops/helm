@@ -2,7 +2,7 @@ name: api-gateway
 replicaCount: 1
 image:
   repository: 772097700150.dkr.ecr.us-east-1.amazonaws.com/natours-api-gateway
-  tag: af8d94c8f3f5-5
+  tag: 8e8209a05b7f-1
 port: 3000
 service:
   port: 3000
