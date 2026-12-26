@@ -2,7 +2,7 @@ name: natours-frontend
 replicaCount: 1
 image:
   repository: "772097700150.dkr.ecr.us-east-1.amazonaws.com/natours-frontend"
-  tag: 756851491b32-4
+  tag: 69ec2e18f9e9-5
 service:
   port: 80
 resources:
